@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mira Chen — Paintings & Digital Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5efe4;
+  --cream-deep: #ebe3d3;
+  --ink: #1c1410;
+  --ink-soft: #3a2c25;
+  --coral: #ff5a3c;
+  --mustard: #f0b429;
+  --cobalt: #2945e8;
+  --sage: #6b8e5a;
+  --rose: #ffb1bd;
+  --plum: #5e2a5e;
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.5;
+  cursor: none;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: multiply;
+}
+
+/* ===== Custom Cursor ===== */
+.cursor {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--coral);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+}
+.cursor.hover { transform: translate(-50%, -50%) scale(2.2); background: var(--coral); border-color: var(--coral); }
+
+/* ===== Nav ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  mix-blend-mode: difference;
+  color: var(--cream);
+}
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logo svg { width: 28px; height: 28px; }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem 0;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  padding: 8rem 2.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3rem;
+  opacity: 0.7;
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(4rem, 14vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+.hero-title .it { font-style: italic; font-variation-settings: "SOFT" 100; color: var(--coral); }
+.hero-title .small {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 0.35em;
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--ink-soft);
+  margin: 0 0.4em;
+}
+.hero-sub {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: end;
+  margin-top: 3rem;
+}
+.hero-sub p {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  max-width: 38ch;
+  font-style: italic;
+}
+.hero-sub p.right {
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-align: right;
+  justify-self: end;
+  line-height: 1.7;
+}
+
+/* ===== Floating SVG decorations ===== */
+.deco { position: absolute; pointer-events: none; }
+.deco-1 { top: 12%; right: 8%; width: 180px; animation: bob 6s ease-in-out infinite; }
+.deco-2 { top: 55%; left: 4%; width: 120px; animation: spin 24s linear infinite; }
+.deco-3 { bottom: 8%; right: 18%; width: 90px; animation: bob 4s ease-in-out infinite reverse; }
+.deco-4 { top: 38%; right: 35%; width: 60px; animation: pulse 3s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(8deg); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+@keyframes morph {
+  0%, 100% { d: path("M 50 100 Q 100 20 200 60 T 350 100 Q 280 180 200 160 T 50 100 Z"); }
+  50% { d: path("M 60 110 Q 130 40 220 70 T 340 110 Q 260 200 180 150 T 60 110 Z"); }
+}
+
+/* ===== Marquee ===== */
+.marquee {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1.4rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ink-soft);
+  border-bottom: 1px solid var(--ink-soft);
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: scroll 35s linear infinite;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 400;
+}
+.marquee-track span { display: inline-flex; align-items: center; gap: 3rem; }
+.marquee-track svg { width: 28px; height: 28px; flex-shrink: 0; }
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Featured Section ===== */
+.featured {
+  padding: 8rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+}
+.featured-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.featured-label::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--ink);
+}
+.featured h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+.featured h2 em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--cobalt);
+}
+.featured p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 48ch;
+  margin-bottom: 2rem;
+  color: var(--ink-soft);
+}
+.featured-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 2rem;
+  border-top: 1px solid var(--ink);
+  padding-top: 1.5rem;
+}
+.featured-meta dt { text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.6; }
+.featured-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(28, 20, 16, 0.35);
+  transform: rotate(-1.5deg);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.featured-image:hover { transform: rotate(0deg) scale(1.02); }
+.featured-image svg { width: 100%; height: 100%; display: block; }
+
+/* ===== Gallery ===== */
+.gallery-section { padding: 4rem 2.5rem 8rem; position: relative; }
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 4rem;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2rem;
+}
+.gallery-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.gallery-header h2 em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--coral);
+}
+.gallery-header .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem 2rem;
+  row-gap: 4rem;
+}
+
+.work {
+  position: relative;
+  cursor: none;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.work:hover { transform: translateY(-8px); }
+
+.work-frame {
+  aspect-ratio: 4/5;
+  background: var(--cream-deep);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 40px -25px rgba(28, 20, 16, 0.3);
+  transition: box-shadow 0.5s ease;
+}
+.work:hover .work-frame { box-shadow: 0 35px 60px -25px rgba(28, 20, 16, 0.5); }
+.work-frame svg { width: 100%; height: 100%; display: block; }
+
+.work-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.work-info h3 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+.work-info .meta { opacity: 0.7; line-height: 1.5; }
+.work-info .num { font-weight: 500; align-self: flex-start; }
+
+/* Asymmetric layout */
+.work:nth-child(1) { grid-column: 1 / span 5; }
+.work:nth-child(2) { grid-column: 7 / span 4; margin-top: 6rem; }
+.work:nth-child(3) { grid-column: 1 / span 4; }
+.work:nth-child(4) { grid-column: 6 / span 5; margin-top: -3rem; }
+.work:nth-child(5) { grid-column: 2 / span 5; margin-top: 3rem; }
+.work:nth-child(6) { grid-column: 8 / span 4; }
+
+/* Tilt variations */
+.work:nth-child(2n) .work-frame { transform: rotate(1.5deg); }
+.work:nth-child(3n) .work-frame { transform: rotate(-1.2deg); }
+.work:hover .work-frame { transform: rotate(0deg); }
+
+/* ===== About ===== */
+.about {
+  padding: 8rem 2.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+  position: relative;
+  z-index: 2;
+}
+.about-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+.about h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+.about h2 em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--mustard);
+}
+.about p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 52ch;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+.about-stats {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  border-top: 1px solid rgba(245, 239, 228, 0.2);
+  padding-top: 2rem;
+}
+.stat .num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--coral);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.stat .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+.about-deco {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  width: 320px;
+  z-index: 1;
+  opacity: 0.95;
+}
+
+/* ===== Contact ===== */
+.contact {
+  padding: 8rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 1.5rem;
+}
+.contact h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+.contact h2 em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--cobalt);
+}
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.3rem;
+  margin-top: 2rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.contact-email:hover { color: var(--coral); border-color: var(--coral); }
+.contact-email svg {
+  width: 28px; height: 28px;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+.contact-email:hover svg { transform: translate(6px, -6px) rotate(-15deg); }
+
+/* ===== Footer ===== */
+footer {
+  padding: 2.5rem 2.5rem;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.footer-socials { display: flex; gap: 1.5rem; }
+.footer-socials a { color: var(--ink); text-decoration: none; opacity: 0.7; transition: opacity 0.3s ease; }
+.footer-socials a:hover { opacity: 1; color: var(--coral); }
+
+/* ===== Reveal animation ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drawn line for hero */
+.draw-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 3s ease-out forwards 0.5s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  body { cursor: auto; }
+  .cursor, .cursor-dot { display: none; }
+  nav { padding: 1.2rem 1.2rem; }
+  .nav-links { gap: 1rem; font-size: 0.7rem; }
+  .hero { padding: 6rem 1.2rem 3rem; }
+  .hero-sub { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-sub p.right { text-align: left; justify-self: start; }
+  .featured { grid-template-columns: 1fr; padding: 5rem 1.2rem; gap: 3rem; }
+  .gallery-section { padding: 3rem 1.2rem 5rem; }
+  .gallery { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .work:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .about { padding: 5rem 1.2rem; }
+  .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .about-deco { display: none; }
+  .about-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+  .contact { padding: 5rem 1.2rem; }
+  footer { flex-direction: column; gap: 1rem; padding: 2rem 1.2rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ===== Nav ===== -->
+<nav>
+  <a href="#" class="logo">
+    <svg viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M8 20 Q 12 8 16 16 T 24 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <circle cx="22" cy="11" r="2" fill="currentColor"/>
+    </svg>
+    Mira Chen
+  </a>
+  <div class="nav-links">
+    <a href="#works">Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#">Shop</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-meta">
+    <span>◉ Studio · Hai Phong</span>
+    <span>Index ’22 — ’26</span>
+  </div>
+
+  <h1 class="hero-title">
+    Painting<br>
+    <span class="small">— a kind of —</span><span class="it">slow</span><br>
+    <span class="it">looking</span>.
+  </h1>
+
+  <div class="hero-sub">
+    <p>A practice of color, weather, and the quiet hours between morning and noon — translated through brush, pixel and patience.</p>
+    <div></div>
+    <p class="right">
+      Selected works<br>
+      Oil · Gouache · Digital<br>
+      <span style="color: var(--coral)">●</span> Currently open for commissions
+    </p>
+  </div>
+
+  <!-- Floating SVG decorations -->
+  <svg class="deco deco-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="blobGrad" cx="40%" cy="40%">
+        <stop offset="0%" stop-color="#ff8a6f"/>
+        <stop offset="100%" stop-color="#ff5a3c"/>
+      </radialGradient>
+    </defs>
+    <path d="M 100 20 Q 170 30 175 100 T 100 180 Q 30 175 25 100 T 100 20 Z" fill="url(#blobGrad)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M 100 20 Q 170 30 175 100 T 100 180 Q 30 175 25 100 T 100 20 Z;
+                M 95 25 Q 175 40 170 110 T 105 175 Q 25 170 30 95 T 95 25 Z;
+                M 100 20 Q 170 30 175 100 T 100 180 Q 30 175 25 100 T 100 20 Z"/>
+    </path>
+    <circle cx="80" cy="85" r="10" fill="#1c1410"/>
+    <path d="M 60 130 Q 100 115 140 130" stroke="#1c1410" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <svg class="deco deco-2" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#2945e8" stroke-width="2" fill="none" stroke-linecap="round">
+      <line x1="60" y1="10" x2="60" y2="30"/>
+      <line x1="60" y1="90" x2="60" y2="110"/>
+      <line x1="10" y1="60" x2="30" y2="60"/>
+      <line x1="90" y1="60" x2="110" y2="60"/>
+      <line x1="25" y1="25" x2="40" y2="40"/>
+      <line x1="80" y1="80" x2="95" y2="95"/>
+      <line x1="95" y1="25" x2="80" y2="40"/>
+      <line x1="40" y1="80" x2="25" y2="95"/>
+    </g>
+    <circle cx="60" cy="60" r="14" fill="#f0b429"/>
+  </svg>
+
+  <svg class="deco deco-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 50 10 L 60 40 L 90 50 L 60 60 L 50 90 L 40 60 L 10 50 L 40 40 Z" fill="#6b8e5a"/>
+  </svg>
+
+  <svg class="deco deco-4" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="30" cy="30" r="22" fill="none" stroke="#5e2a5e" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="30" cy="30" r="8" fill="#ffb1bd"/>
+  </svg>
+</section>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      Selected Works ’26 
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#f5efe4" stroke-width="1.5"/><path d="M10 16 L14 20 L22 12" stroke="#f5efe4" stroke-width="1.5" fill="none"/></svg>
+      Oil & Gouache 
+      <svg viewBox="0 0 32 32"><path d="M16 4 Q 24 12 16 28 Q 8 12 16 4 Z" fill="#ff5a3c"/></svg>
+      Digital Studies 
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#f0b429"/></svg>
+      Commissions Open 
+      <svg viewBox="0 0 32 32" fill="none"><path d="M4 16 Q 12 4 16 16 T 28 16" stroke="#f5efe4" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span aria-hidden="true">
+      Selected Works ’26 
+      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="#f5efe4" stroke-width="1.5"/><path d="M10 16 L14 20 L22 12" stroke="#f5efe4" stroke-width="1.5" fill="none"/></svg>
+      Oil & Gouache 
+      <svg viewBox="0 0 32 32"><path d="M16 4 Q 24 12 16 28 Q 8 12 16 4 Z" fill="#ff5a3c"/></svg>
+      Digital Studies 
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10" fill="#f0b429"/></svg>
+      Commissions Open 
+      <svg viewBox="0 0 32 32" fill="none"><path d="M4 16 Q 12 4 16 16 T 28 16" stroke="#f5efe4" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+  </div>
+</div>
+
+<!-- ===== Featured ===== -->
+<section class="featured">
+  <div class="reveal">
+    <div class="featured-label">Featured · 01</div>
+    <h2>The <em>quiet hour</em>,<br>before the rain.</h2>
+    <p>An ongoing series of oil studies exploring the soft, gray-blue minutes when the sky turns metallic and everything below it briefly glows. Painted from observation in the studio window over the spring of 2026.</p>
+    <dl class="featured-meta">
+      <dt>Year</dt><dd>2026</dd>
+      <dt>Medium</dt><dd>Oil on linen</dd>
+      <dt>Size</dt><dd>120 × 90 cm</dd>
+      <dt>Status</dt><dd>Available · Inquire</dd>
+    </dl>
+  </div>
+
+  <div class="featured-image reveal">
+    <!-- Painting placeholder: abstract sky study -->
+    <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3a4d6b"/>
+          <stop offset="60%" stop-color="#8aa0b4"/>
+          <stop offset="100%" stop-color="#d8c8a8"/>
+        </linearGradient>
+        <filter id="blur1"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="paintTexture">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/>
+          <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+          <feComposite operator="over" in2="SourceGraphic"/>
+        </filter>
+      </defs>
+      <rect width="400" height="500" fill="url(#sky)"/>
+      <ellipse cx="280" cy="120" rx="90" ry="35" fill="#c8b89a" opacity="0.7" filter="url(#blur1)"/>
+      <ellipse cx="120" cy="180" rx="120" ry="28" fill="#a4b0c0" opacity="0.6" filter="url(#blur1)"/>
+      <rect x="0" y="380" width="400" height="120" fill="#5a6850" opacity="0.85"/>
+      <path d="M 0 380 Q 100 360 200 385 T 400 380 L 400 500 L 0 500 Z" fill="#4a5840"/>
+      <circle cx="320" cy="90" r="28" fill="#f0b429" opacity="0.6" filter="url(#blur1)"/>
+      <rect width="400" height="500" fill="black" opacity="0.04" filter="url(#paintTexture)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section class="gallery-section" id="works">
+  <div class="gallery-header reveal">
+    <h2>Selected <em>Works</em></h2>
+    <span class="count">06 / 24 ◆ 2024 — 2026</span>
+  </div>
+
+  <div class="gallery">
+
+    <!-- Work 1 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#f4d6c3"/>
+          <circle cx="200" cy="220" r="140" fill="#ff5a3c"/>
+          <circle cx="170" cy="200" r="60" fill="#ffb1bd"/>
+          <path d="M 50 380 Q 200 340 350 380 L 350 500 L 50 500 Z" fill="#5e2a5e"/>
+          <circle cx="280" cy="120" r="22" fill="#f0b429"/>
+          <path d="M 100 250 Q 130 230 160 260" stroke="#1c1410" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>Pomegranate Hour</h3>
+          <div class="meta">2026 · Oil on canvas · 80×100cm</div>
+        </div>
+        <span class="num">№ 01</span>
+      </div>
+    </article>
+
+    <!-- Work 2 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#1c2845"/>
+          <circle cx="200" cy="180" r="100" fill="#f0b429"/>
+          <g stroke="#f5efe4" stroke-width="1.5" opacity="0.6">
+            <line x1="200" y1="40" x2="200" y2="80"/>
+            <line x1="200" y1="280" x2="200" y2="320"/>
+            <line x1="60" y1="180" x2="100" y2="180"/>
+            <line x1="300" y1="180" x2="340" y2="180"/>
+            <line x1="100" y1="80" x2="130" y2="110"/>
+            <line x1="270" y1="250" x2="300" y2="280"/>
+          </g>
+          <path d="M 0 420 Q 200 380 400 420 L 400 500 L 0 500 Z" fill="#0d1428"/>
+          <circle cx="120" cy="450" r="3" fill="#f5efe4"/>
+          <circle cx="280" cy="440" r="2" fill="#f5efe4"/>
+          <circle cx="200" cy="460" r="2.5" fill="#f5efe4"/>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>Sun Study no. 3</h3>
+          <div class="meta">2025 · Gouache · 40×50cm</div>
+        </div>
+        <span class="num">№ 02</span>
+      </div>
+    </article>
+
+    <!-- Work 3 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#e8e3d2"/>
+          <path d="M 0 200 Q 100 160 200 200 T 400 200 L 400 280 Q 300 240 200 280 T 0 280 Z" fill="#6b8e5a"/>
+          <path d="M 0 290 Q 100 250 200 290 T 400 290 L 400 360 Q 300 320 200 360 T 0 360 Z" fill="#8aa67a"/>
+          <path d="M 0 370 Q 100 330 200 370 T 400 370 L 400 500 L 0 500 Z" fill="#4a6840"/>
+          <circle cx="80" cy="80" r="35" fill="#f5efe4"/>
+          <circle cx="80" cy="80" r="35" fill="#ffb1bd" opacity="0.4"/>
+          <path d="M 250 60 Q 280 70 290 100" stroke="#1c1410" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>Quiet Tide</h3>
+          <div class="meta">2025 · Digital · Print Edition</div>
+        </div>
+        <span class="num">№ 03</span>
+      </div>
+    </article>
+
+    <!-- Work 4 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#fde8d8"/>
+          <path d="M 80 100 Q 200 50 320 100 Q 360 250 320 400 Q 200 450 80 400 Q 40 250 80 100 Z" fill="#ff5a3c"/>
+          <path d="M 130 180 Q 200 150 270 180 Q 290 280 270 350 Q 200 380 130 350 Q 110 280 130 180 Z" fill="#ffb1bd"/>
+          <circle cx="200" cy="270" r="35" fill="#5e2a5e"/>
+          <path d="M 60 60 L 75 80 M 340 80 L 325 100 M 60 440 L 75 420 M 340 420 L 325 400" stroke="#1c1410" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>Bloom in Cobalt</h3>
+          <div class="meta">2026 · Oil on linen · 100×120cm</div>
+        </div>
+        <span class="num">№ 04</span>
+      </div>
+    </article>
+
+    <!-- Work 5 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#2945e8"/>
+          <rect x="80" y="120" width="240" height="280" fill="#f5efe4"/>
+          <rect x="100" y="140" width="100" height="120" fill="#ffb1bd"/>
+          <rect x="220" y="140" width="80" height="120" fill="#f0b429"/>
+          <rect x="100" y="280" width="200" height="100" fill="#6b8e5a"/>
+          <line x1="200" y1="120" x2="200" y2="400" stroke="#1c1410" stroke-width="2"/>
+          <line x1="80" y1="260" x2="320" y2="260" stroke="#1c1410" stroke-width="2"/>
+          <circle cx="350" cy="80" r="15" fill="#f5efe4"/>
+          <circle cx="50" cy="450" r="10" fill="#ff5a3c"/>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>Studio Window</h3>
+          <div class="meta">2024 · Acrylic · 60×80cm</div>
+        </div>
+        <span class="num">№ 05</span>
+      </div>
+    </article>
+
+    <!-- Work 6 -->
+    <article class="work reveal">
+      <div class="work-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="500" fill="#3a2840"/>
+          <ellipse cx="200" cy="250" rx="140" ry="180" fill="#5e2a5e"/>
+          <ellipse cx="200" cy="250" rx="100" ry="140" fill="#a04080"/>
+          <ellipse cx="200" cy="250" rx="60" ry="90" fill="#ffb1bd"/>
+          <ellipse cx="200" cy="250" rx="25" ry="40" fill="#f0b429"/>
+          <g fill="#f5efe4" opacity="0.7">
+            <circle cx="80" cy="100" r="2"/>
+            <circle cx="320" cy="120" r="2.5"/>
+            <circle cx="350" cy="380" r="1.5"/>
+            <circle cx="60" cy="400" r="2"/>
+            <circle cx="100" cy="450" r="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div>
+          <h3>After the Rain</h3>
+          <div class="meta">2025 · Digital painting</div>
+        </div>
+        <span class="num">№ 06</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="about-label">— About the artist</div>
+      <h2>Painting<br>as a way of <em>noticing</em>.</h2>
+    </div>
+    <div class="reveal">
+      <p>Mira Chen (b. 1994) is a painter working between oil, gouache, and digital media from a small studio in Hai Phong, Vietnam. Her work began as weekly observational studies of the harbor sky and has slowly opened into something more interior — color as a kind of weather, surface as a kind of memory.</p>
+      <p>Her recent series <em style="font-family: 'Instrument Serif', serif; color: var(--mustard);">Pomegranate Hour</em> was shown at Studio Hanoi in early 2026 and is currently traveling to private collections in Singapore and Tokyo. Selected commissions and originals are available directly through the studio.</p>
+      <div class="about-stats">
+        <div class="stat"><span class="num">120+</span><span class="label">Works in oil</span></div>
+        <div class="stat"><span class="num">04</span><span class="label">Solo shows</span></div>
+        <div class="stat"><span class="num">11</span><span class="label">Group exhibitions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative animated SVG -->
+  <svg class="about-deco" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <g style="transform-origin: 160px 160px; animation: spin 40s linear infinite;">
+      <circle cx="160" cy="160" r="140" fill="none" stroke="#f0b429" stroke-width="1" stroke-dasharray="3 6"/>
+      <circle cx="160" cy="160" r="100" fill="none" stroke="#ff5a3c" stroke-width="1" stroke-dasharray="2 8"/>
+    </g>
+    <circle cx="160" cy="160" r="60" fill="#ff5a3c"/>
+    <circle cx="160" cy="160" r="35" fill="#f0b429"/>
+    <circle cx="160" cy="160" r="14" fill="#f5efe4"/>
+    <text x="160" y="50" text-anchor="middle" fill="#f5efe4" font-family="JetBrains Mono" font-size="11" letter-spacing="3">
+      <textPath href="#circlePath">STUDIO · MIRA CHEN · 2026 · STUDIO · MIRA CHEN · 2026 · </textPath>
+    </text>
+    <defs>
+      <path id="circlePath" d="M 160 30 A 130 130 0 1 1 159.99 30"/>
+    </defs>
+  </svg>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="contact-eyebrow reveal">— Get in touch</div>
+  <h2 class="reveal">Let's make<br>something <em>slow</em>.</h2>
+  <a href="mailto:hello@mirachen.studio" class="contact-email reveal">
+    hello@mirachen.studio
+    <svg viewBox="0 0 28 28" fill="none">
+      <path d="M6 22 L22 6 M10 6 H22 V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+
+  <!-- Decorative paint splash -->
+  <svg style="position:absolute; bottom: 0; left: 5%; width: 120px; opacity: 0.7;" viewBox="0 0 120 120">
+    <path d="M 60 20 Q 90 30 95 60 T 60 100 Q 30 95 25 60 T 60 20 Z" fill="#ff5a3c">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+        values="M 60 20 Q 90 30 95 60 T 60 100 Q 30 95 25 60 T 60 20 Z;
+                M 55 25 Q 95 35 90 65 T 65 95 Q 25 90 30 55 T 55 25 Z;
+                M 60 20 Q 90 30 95 60 T 60 100 Q 30 95 25 60 T 60 20 Z"/>
+    </path>
+  </svg>
+  <svg style="position:absolute; top: 15%; right: 8%; width: 80px;" viewBox="0 0 100 100">
+    <g stroke="#2945e8" stroke-width="2" fill="none" stroke-linecap="round" style="transform-origin: 50px 50px; animation: spin 18s linear infinite;">
+      <line x1="50" y1="10" x2="50" y2="22"/>
+      <line x1="50" y1="78" x2="50" y2="90"/>
+      <line x1="10" y1="50" x2="22" y2="50"/>
+      <line x1="78" y1="50" x2="90" y2="50"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div>© Mira Chen Studio · 2026</div>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Are.na</a>
+    <a href="#">Newsletter</a>
+  </div>
+  <div>Hai Phong · Vietnam</div>
+</footer>
+
+<script>
+// ===== Custom cursor =====
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
+
+function tick() {
+  cx += (mx - cx) * 0.18;
+  cy += (my - cy) * 0.18;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(tick);
+}
+tick();
+
+document.querySelectorAll('a, button, .work').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+// ===== Scroll reveal =====
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 0.08 + 's';
+  io.observe(el);
+});
+
+// ===== Parallax on hero decorations =====
+const decos = document.querySelectorAll('.deco');
+window.addEventListener('mousemove', e => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 2;
+  const y = (e.clientY / window.innerHeight - 0.5) * 2;
+  decos.forEach((d, i) => {
+    const intensity = (i + 1) * 6;
+    d.style.translate = `${x * intensity}px ${y * intensity}px`;
+  });
+});
+</script>
+
+</body>
+</html>
